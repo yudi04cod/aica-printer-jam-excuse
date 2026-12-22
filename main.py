@@ -31,6 +31,19 @@ def validate() -> None:
     if not TEXT.startswith("I "):
         raise SystemExit("printer must speak in first person")
 
+    # The printer's grievance needs its evidence: what it jammed on,
+    # the ignored warning, and how long it was ignored. Also keep it
+    # to exactly one deadpan sentence.
+    lowered = TEXT.lower()
+    for phrase in ("jammed", "boarding pass", "low-toner warning",
+                   "three months"):
+        if phrase not in lowered:
+            raise SystemExit(f"excuse must mention: {phrase}")
+    if TEXT.count(".") != 1 or not TEXT.endswith("."):
+        raise SystemExit("must be exactly one sentence")
+    if "!" in TEXT or "?" in TEXT:
+        raise SystemExit("keep it deadpan: no ! or ?")
+
 
 def main() -> int:
     validate()
